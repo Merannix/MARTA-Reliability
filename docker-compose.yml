@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: marta_analytics
+      POSTGRES_PASSWORD: your_secure_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  
+  ingestor:
+    build: ./ingestor
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+
+volumes:
+  postgres_data:
