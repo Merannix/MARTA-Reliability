@@ -1,5 +1,4 @@
 gtfs-realtime-bindings
-protobuf
-python-dotenv
 requests
-polars
+pandas
+psycopg[binary]
